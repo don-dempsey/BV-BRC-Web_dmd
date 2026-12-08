@@ -163,7 +163,6 @@
          margin-bottom: 0.25rem;
       }
       .treesort--validation-description {
-         /*font-size: 0.9rem;*/
          margin-bottom: 0.5rem;
       }
       .treesort--validation-list {
@@ -174,10 +173,15 @@
          margin-bottom: 1.0rem;
       }
 
-      /* An example FASTA header with the strain name highlighted. */
-      .treesort--example-panel {
-         margin-bottom: 1.5rem;
+      .treesort--potential-issues {
+         font-weight: 700;
+         margin-bottom: 0.25rem;
       }
+
+      /* An example FASTA header with the isolate identifier highlighted. */
+      /*.treesort--example-panel {
+         margin-bottom: 1.5rem;
+      }*/
       .treesort--example-message {
          margin-bottom: 0.3rem;
       }
@@ -320,16 +324,27 @@
 
                      <!-- A hidden field for the match type. -->
                      <div name="match_type"
-                          data-dojo-attach-point="matchTypeEl"
-                          data-dojo-props="disabled:false"
-                          data-dojo-type="dijit/form/TextBox"
-                          style="display: none; visibility: hidden"
+                        data-dojo-attach-point="matchTypeEl"
+                        data-dojo-props="disabled:false"
+                        data-dojo-type="dijit/form/TextBox"
+                        style="display: none; visibility: hidden"
                      ></div>
 
+                     <!-- A hidden field for the match regex. -->
+                     <div name="match_regex"
+                        data-dojo-attach-point="matchRegexEl"
+                        data-dojo-props="disabled:false"
+                        data-dojo-type="dijit/form/TextBox"
+                        style="display: none; visibility: hidden"
+                     ></div>
                   </div>
                </div>
             </div>
+            <!-- The summary of FASTA validation will be displayed here. -->
+            <div class="treesort--fasta-validation-panel" data-dojo-attach-point="fastaValidationPanelEl"></div>
          </div>
+
+
       </div>
 
       <div class="appBox appShadow" style="margin-top:10px">
@@ -342,10 +357,6 @@
                </div>
             </div>
          </div>
-
-         <!-- The summary of FASTA validation will be displayed here. -->
-         <div class="treesort--fasta-validation-panel" data-dojo-attach-point="fastaValidationPanelEl"></div>
-
          <div class="appRow treesort--row-with-columns">
             <div class="appRowSegment treesort--left-column">
 
